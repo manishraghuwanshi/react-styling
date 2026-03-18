@@ -1,0 +1,144 @@
+/* ExternalForm.css */
+
+.ext-form-wrap {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  animation: fadeInUp 0.4s ease both;
+}
+
+.ext-form-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0.4rem;
+}
+
+.ext-form-desc {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.ext-form-desc code {
+  font-family: var(--font-mono);
+  color: var(--color-success);
+  background: rgba(74,222,128,0.08);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+
+.ext-form-success {
+  padding: 0.85rem 1.25rem;
+  background: rgba(74,222,128,0.1);
+  border: 1px solid rgba(74,222,128,0.35);
+  border-radius: 8px;
+  color: var(--color-success);
+  font-size: 0.85rem;
+  margin-bottom: 1.25rem;
+  animation: fadeInUp 0.3s ease both;
+}
+
+.ext-form { display: flex; flex-direction: column; gap: 1.1rem; }
+
+.ext-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.ext-form__group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+.ext-form__label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.ext-form__input {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  padding: 0.65rem 0.9rem;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+  width: 100%;
+}
+
+/* :focus pseudo-class — impossible with inline styles */
+.ext-form__input:focus {
+  border-color: var(--color-success);
+  background: rgba(74,222,128,0.04);
+  box-shadow: 0 0 0 3px rgba(74,222,128,0.12);
+}
+
+/* :valid / :invalid pseudo-classes */
+.ext-form__input:not(:placeholder-shown):valid {
+  border-color: rgba(74,222,128,0.4);
+}
+.ext-form__input:not(:placeholder-shown):invalid {
+  border-color: rgba(248,113,113,0.4);
+}
+
+.ext-form__select { cursor: pointer; appearance: none; }
+
+.ext-form__textarea { resize: vertical; min-height: 90px; }
+
+.ext-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.ext-form__btn {
+  padding: 0.6rem 1.5rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all var(--transition-fast);
+  letter-spacing: 0.02em;
+}
+
+.ext-form__btn--ghost {
+  background: transparent;
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.ext-form__btn--ghost:hover {
+  border-color: var(--color-text-muted);
+  color: var(--color-text);
+}
+
+.ext-form__btn--primary {
+  background: var(--color-success);
+  border-color: var(--color-success);
+  color: #0d0d12;
+}
+
+.ext-form__btn--primary:hover {
+  background: transparent;
+  color: var(--color-success);
+}
+
+.ext-form__btn:active { transform: scale(0.97); }
+
+@media (max-width: 560px) {
+  .ext-form__row { grid-template-columns: 1fr; }
+  .ext-form__actions { flex-direction: column; }
+}
